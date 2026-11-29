@@ -71,39 +71,87 @@ console.log(changeEnough(0.75, [0,0,20,5]))
 
 // Exercise 4 : Vacations Costs
 console.log("--------Vacations Costs--------");
-function hotelCost(nights){
-    const numberOfNights = parseInt(nights);
-    if (isNaN(numberOfNights) || numberOfNights < 0) {
-        alert("Please enter a valid positive number of nights");
-        return hotelCost();
+// function hotelCost(nights){
+//     const numberOfNights = parseInt(nights);
+//     if (isNaN(numberOfNights) || numberOfNights < 0) {
+//         alert("Please enter a valid positive number of nights");
+//         return hotelCost();
+//     }
+//     return console.log(numberOfNights * 140);
+// }
+// function planeRideCost(destination){
+//         if (destination.toLowerCase() === "london") {
+//             return console.log("183$");
+//         } else if (destination.toLowerCase() === "paris") {
+//             return console.log("220$");
+//         } else if (destination && destination.trim() !== "") {
+//             return console.log("300$");
+//         } else {
+//             alert("Please enter a valid destination");
+//             return planeRideCost();
+//         }
+// }
+// function rentalCarCost(days){
+//     const numberOfDays = parseInt(days);
+//     if (isNaN(numberOfDays) || numberOfDays < 0) {
+//         alert("Please enter a valid positive number of days");
+//         return rentalCarCost();
+//     }
+//     const totalCost = numberOfDays * 40;
+//     return console.log(numberOfDays > 10 ? totalCost * 0.95 : totalCost);
+// }
+// function totalVacationCost(){
+//     const nights = prompt("Please enter the number of nights you would like to stay in the hotel:");
+//     const destination = prompt("Please enter your destination:");
+//     const days = prompt("Please enter the number of days you would like to rent a car:");
+//     return hotelCost(nights) + planeRideCost(destination) + rentalCarCost(days);
+// }
+// totalVacationCost();
+// Exercise 5 : Users
+console.log("--------Users--------");
+const div = document.getElementById("container").innerHTML;
+console.log(div);
+const peteElements = document.querySelectorAll("li");
+peteElements.forEach(element => {
+    if (element.textContent.includes("Pete")) {
+        element.textContent = element.textContent.replace(/Pete/g, "Richard");
+        console.log(`Changed to :${element.textContent}`);
     }
-    return console.log(numberOfNights * 140);
+});
+const secondUl = document.querySelectorAll("ul")[1];
+if (secondUl && secondUl.children[1]) {
+    secondUl.children[1].remove();
 }
-function planeRideCost(destination){
-        if (destination.toLowerCase() === "london") {
-            return console.log("183$");
-        } else if (destination.toLowerCase() === "paris") {
-            return console.log("220$");
-        } else if (destination && destination.trim() !== "") {
-            return console.log("300$");
-        } else {
-            alert("Please enter a valid destination");
-            return planeRideCost();
-        }
-}
-function rentalCarCost(days){
-    const numberOfDays = parseInt(days);
-    if (isNaN(numberOfDays) || numberOfDays < 0) {
-        alert("Please enter a valid positive number of days");
-        return rentalCarCost();
+
+const allUl = document.querySelectorAll("ul");
+const firstUl = document.querySelectorAll("ul")[0];
+
+allUl.forEach(ul => {
+    if (ul.children[0]) {
+        ul.children[0].textContent = "Mouad";
     }
-    const totalCost = numberOfDays * 40;
-    return console.log(numberOfDays > 10 ? totalCost * 0.95 : totalCost);
+    if(ul){
+        ul.classList.add("student_list");
+    }
+    if(ul === firstUl){
+        ul.children[0].classList.add("attendance", "university");
+    }
+});
+const div0 = document.getElementById("container");
+div0.setAttribute("style", "background-color: lightblue; padding: 20px;");
+let names = [];
+const listItems = document.querySelectorAll("li");
+listItems.forEach(element => {
+    names.push(element.textContent);
+    if (element.textContent === "Dan") {
+        element.style.display = "none";
+    } 
+    if (element.textContent === "Richard") {
+        element.style.border = "1px solid";
+    }
+});
+body = document.body;
+body.style.fontSize = "20px";
+if(div0.style.backgroundColor === "lightblue"){
+    alert(`Hello ${names.join(" and ")} `);
 }
-function totalVacationCost(){
-    const nights = prompt("Please enter the number of nights you would like to stay in the hotel:");
-    const destination = prompt("Please enter your destination:");
-    const days = prompt("Please enter the number of days you would like to rent a car:");
-    return hotelCost(nights) + planeRideCost(destination) + rentalCarCost(days);
-}
-totalVacationCost();
